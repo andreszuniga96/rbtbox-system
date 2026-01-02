@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1. BASE DE DATOS
+  db:
+    image: postgres:15-alpine
+    container_name: rbtbox_db
+    restart: always
+    environment:
+      - POSTGRES_USER=rbtbox_admin
+      - POSTGRES_PASSWORD=rbtbox_secure_pass
+      - POSTGRES_DB=rbtbox_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. BACKEND (API)
+  backend:
+    build: ./backend
+    container_name: rbtbox_backend
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    environment:
+      # Cadena de conexión usando el nombre del servicio 'db' en lugar de 'localhost'
+      - DATABASE_URL=postgresql://rbtbox_admin:rbtbox_secure_pass@db/rbtbox_db
+      - SECRET_KEY=tu_clave_secreta_super_segura_produccion
+
+  # 3. FRONTEND (Web App)
+  frontend:
+    build: ./frontend
+    container_name: rbtbox_frontend
+    restart: always
+    ports:
+      - "80:80" # La web se verá en el puerto estándar (http://localhost)
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

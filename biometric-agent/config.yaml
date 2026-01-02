@@ -1,0 +1,29 @@
+# biometric-agent/config.yaml
+system:
+  name: "RBT BOX - Sistema Biométrico"
+  version: "2.0.0"
+  
+agent:
+  port: 5000
+  host: "0.0.0.0"
+  debug: false
+  
+biometric:
+  enroll_captures: 5
+  match_threshold: 55
+  capture_timeout: 15
+  identify_timeout: 10
+  sensor_dll: "libzkfp.dll"
+  
+backend:
+  url: "http://127.0.0.1:8000"
+  device_national_id: "123456789"
+  device_password: "admin123"
+  
+logging:
+  level: "INFO"
+  file: "biometric_agent.log"
+  
+security:
+  token_refresh_minutes: 55
+  sync_interval_minutes: 5

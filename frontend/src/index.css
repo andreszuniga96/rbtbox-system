@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Estilo base oscuro para RBT BOX */
+body {
+  background-color: #111827; /* Gris oscuro casi negro */
+  color: #f3f4f6; /* Texto claro */
+}
